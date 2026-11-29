@@ -34,31 +34,31 @@ namespace GizmosExtensions.RuntimeGizmos.Tests
 
             for (int i = 0; i < lines.Length; i++)
             {
-                RuntimeGizmosManager.DrawLine(new GizmoLine(lines[i].drawProgress, lines[i].color, lines[i].points));
+                RuntimeGizmosManager.DrawLine(lines[i].color, lines[i].drawProgress, lines[i].points);
             }
-            RuntimeGizmosManager.DrawLine(new GizmoLine(Debug.GetHexagonPoints(transform.position, transform.rotation, 4)));
-            RuntimeGizmosManager.DrawLine(new GizmoLine(Debug.GetPentagonPoints(transform.position, transform.rotation, 2)));
-            RuntimeGizmosManager.DrawLine(new GizmoLine(Debug.GetArcPoints(transform.position, transform.rotation, 1, 30, 120)));
+            RuntimeGizmosManager.DrawLine(Gizmex.GetHexagonPoints(transform.position, transform.rotation, 4));
+            RuntimeGizmosManager.DrawLine(Gizmex.GetPentagonPoints(transform.position, transform.rotation, 2));
+            RuntimeGizmosManager.DrawLine(Gizmex.GetArcPoints(transform.position, transform.rotation, 1, 30, 120));
         }
 
         void OnDrawGizmos()
         {
             foreach(var shape in shapes)
             {
-                Debug.DrawShape(Color.black, true, shape.points);
+                Gizmex.DrawShape(Color.black, true, shape.points);
             }
             for (int i = 0; i < lines.Length; i++)
             {
-                Debug.DrawLine(Color.black, lines[i].points);
+                Gizmex.DrawLine(Color.black, lines[i].points);
             }
 
             if(Application.isPlaying)
                 return;
 
-            Debug.DrawHexagon(transform.position, transform.rotation, 4, Color.red);
-            Debug.DrawPentagon(transform.position, transform.rotation, 2, Color.blue);
-            Debug.DrawArc(transform.position, transform.rotation, 1, 120, 32, Color.magenta);
-            Debug.DrawNumber(transform.position + (Vector3.up * 3), number, Color.green);
+            Gizmex.DrawHexagon(transform.position, transform.rotation, 4, Color.red);
+            Gizmex.DrawPentagon(transform.position, transform.rotation, 2, Color.blue);
+            Gizmex.DrawArc(transform.position, transform.rotation, 1, 120, 32, Color.magenta);
+            Gizmex.DrawNumber(transform.position + (Vector3.up * 3), number, Color.green);
 
         }
     }

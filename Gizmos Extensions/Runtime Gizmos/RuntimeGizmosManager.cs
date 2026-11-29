@@ -101,7 +101,9 @@ namespace GizmosExtensions.RuntimeGizmos
                     return shapesEmpty;
 
                 default:
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
                     Debug.LogError("The Setparent object switch case did not have a valid return object for the given enum");
+#endif
                     return null;
             }
         }
@@ -126,6 +128,34 @@ namespace GizmosExtensions.RuntimeGizmos
         }
 #endregion
 #endif
+
+        public static LineRenderer DrawLine(float drawProgress, params Vector3[] points)
+        {
+#if USE_RUNTIME_GIZMOS
+            return DrawLine(new GizmoLine(drawProgress, points));
+#elif UNITY_EDITOR || DEVELOPMENT_BUILD
+            Debug.Log($"A runtime gizmos was attempted to be drawn, add USE_RUNTIME_GIZMOS to the player setting's scripting defines to start using them");
+            return null;
+#endif
+        }
+        public static LineRenderer DrawLine(params Vector3[] points)
+        {
+#if USE_RUNTIME_GIZMOS
+            return DrawLine(new GizmoLine(points));
+#elif UNITY_EDITOR || DEVELOPMENT_BUILD
+            Debug.Log($"A runtime gizmos was attempted to be drawn, add USE_RUNTIME_GIZMOS to the player setting's scripting defines to start using them");
+            return null;
+#endif
+        }
+        public static LineRenderer DrawLine(Color color, float drawProgress = 0, params Vector3[] points)
+        {
+#if USE_RUNTIME_GIZMOS
+            return DrawLine(new GizmoLine(drawProgress, color, points));
+#elif UNITY_EDITOR || DEVELOPMENT_BUILD
+            Debug.Log($"A runtime gizmos was attempted to be drawn, add USE_RUNTIME_GIZMOS to the player setting's scripting defines to start using them");
+            return null;
+#endif
+        }
 
         public static LineRenderer DrawLine(GizmoLine gizmoLine)
         {
@@ -225,7 +255,7 @@ namespace GizmosExtensions.RuntimeGizmos
             else
             {
     #if UNITY_EDITOR || DEVELOPMENT_BUILD
-                Debug.LogWarning("Trying to return an object that is not pooled: " + instance.name);
+                Gizmex.LogWarning("Trying to return an object that is not pooled: " + instance.name);
     #endif
             }
 #endif

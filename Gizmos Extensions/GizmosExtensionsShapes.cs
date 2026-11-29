@@ -1,10 +1,9 @@
-using System;
 using UnityEngine;
 
 namespace GizmosExtensions
 {
     // Shapes
-    public partial class Debug : UnityEngine.Debug
+    public partial class Gizmex : Debug
     {
         public static Vector3[] GetRectanglePoints(Vector3 position, Quaternion rotation, Vector4 sideLengths)
         {

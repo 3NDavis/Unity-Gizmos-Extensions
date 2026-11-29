@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace GizmosExtensions
 {
-    public partial class Debug : UnityEngine.Debug
+    public partial class Gizmex : Debug
     {
         public static void DrawLine(Color color, params Vector3[] points)
         {

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace GizmosExtensions
 {
-    public partial class Debug : UnityEngine.Debug
+    public partial class Gizmex : Debug
     {
         public static void DrawNumber(Vector3 position, int number, Color color)
         {
