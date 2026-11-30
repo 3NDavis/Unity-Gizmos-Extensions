@@ -3,7 +3,6 @@
 A small unity package increasing the number of gizmos avalable for functionality visualization.
 
 ![alt text](image.png)
-![alt text](RuntimeShape.gif)
 
 ## Instalation
 In the package manager go to "install package from git URL..." and paste the following:
@@ -24,11 +23,16 @@ Editor Gizmos:
     - Arc
     - Multisegment Line
 
+![alt text](image-1.png)
+
 Runtime Gizmos:
 - Manager
 - Default Line Renderer & Material
 - Line progression
 - Extends all exhisting 2D gizmos and gizmo extension gizmos excep arrows and integers.
+
+![alt text](RuntimeShape.gif)
+
 
 ## Usage
 ### Editor
