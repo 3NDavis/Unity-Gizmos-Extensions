@@ -37,6 +37,15 @@ namespace GizmosExtensions
         {
             return GetArcPoints(position, rotation, radius, 5, 360);
         }
+        public static Vector3[] GetTrianglePoints(Vector3 position, Quaternion rotation, float radius)
+        {
+            return GetArcPoints(position, rotation, radius, 3, 360);
+        }
+
+        public static Vector3[] GetTrianglePoints(Vector3 position, Quaternion rotation, Vector2 dimensions)
+        {
+            return GetRectanglePoints(position, rotation, 0, dimensions.x, dimensions.y, dimensions.y);
+        }
 
         public static Vector3[] GetArcPoints(Vector3 position, Quaternion rotation, float radius, int quality, float arcLenghtDegrees = 360)
         {
@@ -121,12 +130,22 @@ namespace GizmosExtensions
         }
         public static void DrawHexagon(Vector3 position, Quaternion rotation, float radius, Color color)
         {
-            DrawCircle(position, rotation, radius, color, 6);
+            DrawShape(color, true, GetHexagonPoints(position, rotation, radius));
         }
 
         public static void DrawPentagon(Vector3 position, Quaternion rotation, float radius, Color color)
         {
-            DrawCircle(position, rotation, radius, color, 5);
+            DrawShape(color, true, GetPentagonPoints(position, rotation, radius));
+        }
+
+        public static void DrawTriangle(Vector3 position, Quaternion rotation, float radius, Color color)
+        {
+            DrawShape(color, true, GetTrianglePoints(position, rotation, radius));
+        }
+
+        public static void DrawTriangle(Vector3 position, Quaternion rotation, Vector2 dimensions, Color color)
+        {
+            DrawShape(color, true, GetTrianglePoints(position, rotation, dimensions));
         }
     }
 }
