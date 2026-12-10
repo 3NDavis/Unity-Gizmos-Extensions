@@ -14,7 +14,7 @@ namespace GizmosExtensions
 
         public static void DrawArrow(Vector3 startPosition, Vector3 endPosition, Color color)
         {
-            DrawLine(startPosition, endPosition, Color.black);
+            DrawLine(startPosition, endPosition, color);
 
             Vector3 delta = endPosition - startPosition;
             var rotation = Quaternion.FromToRotation(Vector3.up, delta).eulerAngles;
