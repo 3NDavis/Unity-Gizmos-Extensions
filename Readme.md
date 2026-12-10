@@ -7,7 +7,7 @@ A small unity package increasing the number of gizmos avalable for functionality
 ## Instalation
 In the package manager go to "install package from git URL..." and paste the following:
 
-`https://github.com/3NDavis/Unity-Gizmos-Extensions.git?path=./GizmosExtensions/`
+`https://github.com/3NDavis/Unity-Gizmos-Extensions.git?path=./Gizmos Extensions`
 
 ## Contents
 Editor Gizmos:
