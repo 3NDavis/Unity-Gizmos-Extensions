@@ -60,6 +60,7 @@ namespace GizmosExtensions.RuntimeGizmos.Tests
             Gizmex.DrawArc(transform.position, transform.rotation, 1, 120, 32, Color.magenta);
             Gizmex.DrawNumber(transform.position + (Vector3.up * 3), number, Color.green);
 
+            Gizmex.DrawArrow(transform.position, transform.rotation, Color.bisque);
         }
     }
 }
